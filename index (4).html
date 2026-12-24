@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SupportIQ AI — Customer Enquiry Classification &amp; Priority Prediction System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-warm-cream": "#fffbeb",
+          "outline-variant": "#c7c4d8",
+          "secondary-fixed": "#89f5e7",
+          "inverse-surface": "#2d3133",
+          "text-slate-muted": "#475569",
+          "on-error-container": "#93000a",
+          "on-surface": "#191c1e",
+          "tertiary-container": "#885500",
+          "accent-coral": "#ec4899",
+          "error": "#ba1a1a",
+          "surface-lavender": "#f5f3ff",
+          "secondary-container": "#86f2e4",
+          "on-secondary-fixed-variant": "#005049",
+          "on-error": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-secondary-fixed": "#00201d",
+          "primary": "#3525cd",
+          "secondary": "#006a61",
+          "surface-container-high": "#e6e8ea",
+          "on-primary": "#ffffff",
+          "surface-variant": "#e0e3e5",
+          "tertiary": "#684000",
+          "surface-container": "#eceef0",
+          "primary-fixed": "#e2dfff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-fixed-variant": "#653e00",
+          "text-slate-dark": "#0f172a",
+          "secondary-fixed-dim": "#6bd8cb",
+          "on-background": "#191c1e",
+          "surface-container-low": "#f2f4f6",
+          "on-secondary-container": "#006f66",
+          "outline": "#777587",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed": "#0f0069",
+          "surface-tint": "#4d44e3",
+          "tertiary-fixed": "#ffddb8",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#3323cc",
+          "inverse-primary": "#c3c0ff",
+          "on-primary-container": "#dad7ff",
+          "on-tertiary-container": "#ffd4a4",
+          "surface-ice-blue": "#eff6ff",
+          "on-surface-variant": "#464555",
+          "primary-fixed-dim": "#c3c0ff",
+          "inverse-on-surface": "#eff1f3",
+          "tertiary-fixed-dim": "#ffb95f",
+          "on-tertiary": "#ffffff",
+          "surface": "#f7f9fb",
+          "background": "#f7f9fb",
+          "surface-mint": "#f0fdfa",
+          "on-tertiary-fixed": "#2a1700",
+          "primary-container": "#4f46e5",
+          "on-secondary": "#ffffff",
+          "surface-container-highest": "#e0e3e5"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-lg": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "label-sm": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-md": ["Inter"],
+          "title-lg": ["Inter"],
+          "title-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-sm": ["Inter"]
+        },
+        "fontSize": {
+          "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+          "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface-ice-blue via-background to-surface-lavender text-text-slate-dark min-h-screen flex flex-col lg:flex-row antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+<!-- Persistent Left Sidebar (SideNavBar) -->
+<aside class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-surface-container-lowest/95 backdrop-blur-md border-r border-primary/15 shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex-shrink-0" id="sidebar">
+<div class="flex flex-col justify-between h-full p-space-md">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-space-sm py-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div aria-label="SupportIQ AI Logo" class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-primary-container text-on-primary flex items-center justify-center shadow-md shadow-primary/25">
+<span class="material-symbols-outlined text-title-lg" data-icon="psychology">psychology</span>
+</div>
+<div>
+<div class="text-title-lg font-title-lg text-primary font-bold">SupportIQ AI</div>
+<div class="text-label-md font-label-md text-text-slate-muted">Enquiry Classification</div>
+</div>
+</div>
+<button aria-label="Close navigation" class="lg:hidden p-space-xs rounded-lg text-text-slate-muted hover:bg-surface-lavender" onclick="toggleMobileSidebar()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Primary Navigation" class="space-y-space-xs">
+<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-primary font-semibold border-l-4 border-primary pl-space-sm bg-primary-fixed/60" data-nav="overview" onclick="navigateTo('overview')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</button>
+<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="classification" onclick="navigateTo('classification')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="category">category</span>
+<span>Enquiry Classification</span>
+</button>
+<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="evaluation" onclick="navigateTo('evaluation')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span>Model Evaluation</span>
+</button>
+<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="error-analysis" onclick="navigateTo('error-analysis')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="bug_report">bug_report</span>
+<span>Error Analysis</span>
+</button>
+</nav>
+</div>
+<!-- Sidebar Footer Info -->
+<div class="pt-space-md border-t border-primary/15 px-space-sm">
+<p class="text-label-md font-label-md text-text-slate-muted">ML &amp; NLP Triage System</p>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface-container-lowest/90 backdrop-blur-md border-b border-primary/15 shadow-sm w-full px-space-md lg:px-space-lg py-space-md">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-space-md">
+<button aria-label="Open navigation" class="lg:hidden p-space-xs rounded-lg text-text-slate-muted hover:bg-surface-lavender hover:text-primary" onclick="toggleMobileSidebar()" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div>
+<h1 class="text-title-lg font-title-lg text-primary font-bold" id="header-title">Customer Enquiry Classification</h1>
+<p class="text-body-sm font-body-sm text-text-slate-muted hidden sm:block" id="header-description">Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority.</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-space-md lg:px-space-lg py-space-lg">
+<!-- 1. OVERVIEW SECTION -->
+<section class="space-y-space-lg" id="section-overview">
+<div class="bg-gradient-to-r from-surface-container-lowest via-surface-lavender/70 to-surface-ice-blue/80 border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="max-w-3xl">
+<h2 class="text-headline-md font-headline-md text-text-slate-dark mb-space-sm">Customer Enquiry Classification</h2>
+<p class="text-body-lg font-body-lg text-text-slate-muted mb-space-lg">Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority.</p>
+<button class="inline-flex items-center gap-space-sm bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-all duration-150 shadow-md shadow-primary/25" onclick="navigateTo('classification')" type="button">
+<span>Classify an Enquiry</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 3 Information Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-lavender border border-primary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-lg font-label-lg text-on-primary-fixed font-semibold">Enquiry Categories</span>
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg" data-icon="category">category</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-primary mb-space-xs">6</div>
+<p class="text-body-md font-body-md text-text-slate-muted">Predefined classification categories.</p>
+</div>
+<div class="bg-surface-mint border border-secondary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-lg font-label-lg text-on-secondary-fixed font-semibold">Priority Levels</span>
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg" data-icon="flag">flag</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-secondary mb-space-xs">3</div>
+<p class="text-body-md font-body-md text-text-slate-muted">High, Medium and Low.</p>
+</div>
+<div class="bg-surface-warm-cream border border-tertiary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-lg font-label-lg text-on-tertiary-fixed font-semibold">Prediction System</span>
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg" data-icon="model_training">model_training</span>
+</div>
+<div class="text-title-md font-title-md text-tertiary mb-space-xs">Dual-Stage NLP Pipeline</div>
+<p class="text-body-md font-body-md text-text-slate-muted">Category classification and separate priority prediction.</p>
+</div>
+</div>
+<!-- How SupportIQ AI Works -->
+<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm">
+<h3 class="text-headline-sm font-headline-sm text-text-slate-dark mb-space-lg">How SupportIQ AI Works</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-lavender/70 border border-primary/20 rounded-lg p-space-md">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">1</div>
+<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Enquiry Input</h4>
+<p class="text-body-sm font-body-sm text-text-slate-muted">Enter a sample customer enquiry.</p>
+</div>
+<div class="bg-surface-mint/70 border border-secondary/20 rounded-lg p-space-md">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">2</div>
+<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Text Processing</h4>
+<p class="text-body-sm font-body-sm text-text-slate-muted">Clean and prepare the enquiry text.</p>
+</div>
+<div class="bg-surface-warm-cream/90 border border-tertiary/20 rounded-lg p-space-md">
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">3</div>
+<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">ML Prediction</h4>
+<p class="text-body-sm font-body-sm text-text-slate-muted">Predict category and priority.</p>
+</div>
+<div class="bg-surface-ice-blue/90 border border-accent-coral/30 rounded-lg p-space-md">
+<div class="w-8 h-8 rounded-full bg-accent-coral text-white flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">4</div>
+<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Prediction Output</h4>
+<p class="text-body-sm font-body-sm text-text-slate-muted">Display results and important terms.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. ENQUIRY CLASSIFICATION SECTION -->
+<section class="hidden space-y-space-lg" id="section-classification">
+<!-- Input Card -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Enquiry Classification</h2>
+<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Enter a customer enquiry to identify its category and estimated priority.</p>
+</div>
+<form class="space-y-space-md" id="enquiry-form" onsubmit="handleAnalyzeEnquiry(event)">
+<div>
+<label class="block text-label-lg font-label-lg text-text-slate-dark mb-space-sm" for="enquiry-input">Customer Enquiry</label>
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-md py-space-sm text-body-md font-body-md text-text-slate-dark placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors" id="enquiry-input" maxlength="2000" placeholder="Enter the customer enquiry message here..." rows="5"></textarea>
+<p class="mt-space-xs text-body-sm font-body-sm text-text-slate-muted">Enter a sample enquiry to analyze its category and priority.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-sm bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-all duration-150 shadow-md shadow-primary/25 disabled:opacity-60" id="analyze-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span id="analyze-btn-text">Analyze Enquiry</span>
+</button>
+<button class="inline-flex items-center gap-space-sm bg-surface-container-lowest hover:bg-surface-lavender text-text-slate-dark border border-outline-variant text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-colors duration-150" onclick="handleClearEnquiry()" type="button">
+<span>Clear</span>
+</button>
+</div>
+</form>
+<!-- Status / Error Message -->
+<div class="hidden mt-space-md p-space-md rounded-lg border text-body-md font-body-md" id="prediction-status"></div>
+</div>
+<!-- Prediction Results Area (Hidden until successful backend response) -->
+<div class="hidden space-y-space-lg" id="prediction-results">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- A. Original Enquiry -->
+<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-xs">A. Original Enquiry</div>
+<p class="text-body-md font-body-md text-text-slate-dark" id="result-original-enquiry"></p>
+</div>
+<!-- B. Predicted Category -->
+<div class="bg-surface-lavender/60 border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">B. Predicted Category</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg bg-primary-fixed text-on-primary-fixed" id="result-category"></span>
+</div>
+<!-- C. Predicted Priority -->
+<div class="bg-surface-mint/60 border border-secondary/20 rounded-xl p-space-lg shadow-sm">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">C. Predicted Priority</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg" id="result-priority"></span>
+</div>
+<!-- D. Confidence Score (shown only when returned by backend) -->
+<div class="hidden bg-surface-ice-blue/60 border border-primary/20 rounded-xl p-space-lg shadow-sm" id="card-confidence">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">D. Confidence Score</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" id="result-confidence-bar" style="width: 0%"></div>
+</div>
+<span class="text-title-md font-title-md text-text-slate-dark" id="result-confidence-value"></span>
+</div>
+</div>
+<!-- E. Important Terms / Prediction Reasons (shown only when returned by backend) -->
+<div class="hidden bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3" id="card-terms">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">E. Important Terms / Prediction Reasons</div>
+<div class="flex flex-wrap gap-space-sm" id="result-terms"></div>
+</div>
+<!-- F. Result Summary -->
+<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3">
+<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">F. Result Summary</div>
+<p class="text-body-md font-body-md text-text-slate-dark mb-space-md" id="result-summary"></p>
+<div class="p-space-sm rounded-lg bg-surface-ice-blue border border-primary/15 text-body-sm font-body-sm text-text-slate-muted flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0 mt-0.5" data-icon="info">info</span>
+<span>Predictions are machine learning estimates intended to assist human review and should not be treated as final decisions.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. MODEL EVALUATION SECTION -->
+<section class="hidden space-y-space-lg" id="section-evaluation">
+<!-- Model Comparison Table -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Model Evaluation</h2>
+<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Compare classification models using appropriate evaluation metrics.</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-lavender/80 border-b border-outline-variant">
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Evaluation Metric</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Baseline Model</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Candidate Model</th>
+</tr>
+</thead>
+<tbody id="comparison-body" class="divide-y divide-outline-variant text-body-md font-body-md"><tr><td colspan="3" class="px-space-md py-space-xl text-center text-text-slate-muted">Loading evaluation results...</td></tr></tbody>
+</table>
+</div>
+<p id="evaluation-status" class="mt-space-sm text-body-sm font-body-sm text-text-slate-muted">Loading evaluation results...</p>
+</div>
+<!-- Confusion Matrix (6x6 Grid) -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-md">
+<h3 class="text-title-lg font-title-lg text-text-slate-dark">Confusion Matrix</h3>
+<p class="text-body-sm font-body-sm text-text-slate-muted mt-space-xs">Actual Category (rows) vs. Predicted Category (columns).</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-center border-collapse min-w-[720px]">
+<thead>
+<tr class="bg-surface-mint/80 border-b border-outline-variant">
+<th class="px-space-sm py-space-sm text-left text-label-md font-label-md text-secondary font-semibold border-r border-outline-variant">Actual \ Predicted</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Website Development</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">UI/UX</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">AI/ML</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Cybersecurity</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Pricing</th>
+<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">General Enquiry</th>
+</tr>
+</thead>
+<tbody id="confusion-matrix-body" class="divide-y divide-outline-variant text-body-sm font-body-sm text-text-slate-muted"><tr><td colspan="7" class="px-space-md py-space-xl text-center">Loading confusion matrix...</td></tr></tbody>
+</table>
+</div>
+</div>
+<!-- Per-Class Evaluation Table -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-md">
+<h3 class="text-title-lg font-title-lg text-text-slate-dark">Per-Class Evaluation</h3>
+<p class="text-body-sm font-body-sm text-text-slate-muted mt-space-xs">Per-category results from the held-out test split.</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-lavender/80 border-b border-outline-variant">
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Category</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Precision</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Recall</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">F1-score</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Support</th>
+</tr>
+</thead>
+<tbody id="per-class-body" class="divide-y divide-outline-variant text-body-md font-body-md"><tr><td colspan="5" class="px-space-md py-space-xl text-center text-text-slate-muted">Loading per-class results...</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 4. ERROR ANALYSIS SECTION -->
+<section class="hidden space-y-space-lg" id="section-error-analysis">
+<!-- Error Analysis Table -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Error Analysis</h2>
+<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Review incorrect predictions and understand classification limitations.</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-warm-cream/90 border-b border-outline-variant">
+<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Actual Category</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Predicted Category</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Sample Enquiry</th>
+<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Observation</th>
+</tr>
+</thead>
+<tbody id="error-analysis-body"><tr><td class="px-space-md py-space-xl text-center text-body-md text-text-slate-muted" colspan="4">Loading error analysis...</td></tr></tbody>
+</table>
+</div>
+</div>
+<!-- Model Observations -->
+<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
+<h3 class="text-title-lg font-title-lg text-text-slate-dark mb-space-md">Model Observations</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-lavender/60 border border-primary/20 rounded-lg p-space-md">
+<h4 class="text-title-md font-title-md text-primary mb-space-xs">Categories that are difficult to distinguish</h4>
+<p id="observation-1" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+</div>
+<div class="bg-surface-mint/60 border border-secondary/20 rounded-lg p-space-md">
+<h4 class="text-title-md font-title-md text-secondary mb-space-xs">Common classification errors</h4>
+<p id="observation-2" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+</div>
+<div class="bg-surface-warm-cream/80 border border-tertiary/20 rounded-lg p-space-md">
+<h4 class="text-title-md font-title-md text-tertiary mb-space-xs">Reasons for incorrect predictions</h4>
+<p id="observation-3" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+</div>
+<div class="bg-surface-ice-blue/80 border border-accent-coral/30 rounded-lg p-space-md">
+<h4 class="text-title-md font-title-md text-accent-coral mb-space-xs">Possible model improvements</h4>
+<p id="observation-4" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest/90 backdrop-blur-md border-t border-primary/15 w-full px-space-md lg:px-space-lg py-space-md mt-auto">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-space-sm text-center sm:text-left">
+<div>
+<div class="text-title-md font-title-md text-primary font-bold">SupportIQ AI</div>
+<div class="text-body-sm font-body-sm text-text-slate-muted">Customer Enquiry Classification &amp; Priority Prediction System</div>
+</div>
+<div class="text-label-md font-label-md text-text-slate-muted">
+          Developed by Saghana Maetthrri
+        </div>
+</div>
+</footer>
+</div>
+<script>
+    const SECTION_META = {
+      "overview": { title: "Customer Enquiry Classification", description: "Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority." },
+      "classification": { title: "Enquiry Classification", description: "Enter a customer enquiry to identify its category and estimated priority." },
+      "evaluation": { title: "Model Evaluation", description: "Compare classification models using appropriate evaluation metrics." },
+      "error-analysis": { title: "Error Analysis", description: "Review incorrect predictions and understand classification limitations." }
+    };
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isHidden = sidebar.classList.contains("-translate-x-full");
+      sidebar.classList.toggle("-translate-x-full", !isHidden);
+      backdrop.classList.toggle("hidden", !isHidden);
+    }
+
+    function navigateTo(sectionId) {
+      document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("section-" + sectionId);
+      if (target) target.classList.remove("hidden");
+      const meta = SECTION_META[sectionId];
+      if (meta) {
+        document.getElementById("header-title").textContent = meta.title;
+        document.getElementById("header-description").textContent = meta.description;
+      }
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const active = btn.getAttribute("data-nav") === sectionId;
+        btn.classList.toggle("text-primary", active);
+        btn.classList.toggle("font-semibold", active);
+        btn.classList.toggle("border-l-4", active);
+        btn.classList.toggle("border-primary", active);
+        btn.classList.toggle("bg-primary-fixed/60", active);
+        btn.classList.toggle("text-text-slate-muted", !active);
+        btn.classList.toggle("hover:bg-surface-lavender", !active);
+        btn.classList.toggle("hover:text-primary", !active);
+      });
+      const sidebar = document.getElementById("sidebar");
+      if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 1024) toggleMobileSidebar();
+    }
+
+    function showStatus(message, type) {
+      const el = document.getElementById("prediction-status");
+      el.textContent = message;
+      el.classList.remove("hidden", "bg-error-container", "text-on-error-container", "border-error/30", "bg-surface", "text-text-slate-muted", "border-outline-variant");
+      if (type === "error") el.classList.add("bg-error-container", "text-on-error-container", "border-error/30");
+      else el.classList.add("bg-surface", "text-text-slate-muted", "border-outline-variant");
+    }
+
+    function hideStatus() {
+      const el = document.getElementById("prediction-status");
+      el.classList.add("hidden");
+      el.textContent = "";
+    }
+
+    function getPriorityBadgeClasses(priority) {
+      const p = String(priority || "").toLowerCase();
+      if (p === "high") return "bg-error-container text-on-error-container";
+      if (p === "medium") return "bg-tertiary-fixed text-on-tertiary-fixed";
+      return "bg-secondary-fixed text-on-secondary-fixed";
+    }
+
+    function handleAnalyzeEnquiry(event) {
+      event.preventDefault();
+      const input = document.getElementById("enquiry-input");
+      const enquiry = input.value.trim();
+      if (!enquiry) {
+        showStatus("Please enter a customer enquiry before analyzing.", "error");
+        return;
+      }
+      const btn = document.getElementById("analyze-btn");
+      const btnText = document.getElementById("analyze-btn-text");
+      btn.disabled = true;
+      btnText.textContent = "Analyzing...";
+      document.getElementById("prediction-results").classList.add("hidden");
+      showStatus("Analyzing enquiry...", "info");
+      google.script.run
+        .withSuccessHandler(function(data) {
+          hideStatus();
+          renderPredictionResults(enquiry, data);
+          btn.disabled = false;
+          btnText.textContent = "Analyze Enquiry";
+        })
+        .withFailureHandler(function(error) {
+          showStatus(error && error.message ? error.message : "Unable to analyze this enquiry. Please try again.", "error");
+          btn.disabled = false;
+          btnText.textContent = "Analyze Enquiry";
+        })
+        .predictEnquiry(enquiry);
+    }
+
+    function renderPredictionResults(originalText, data) {
+      document.getElementById("result-original-enquiry").textContent = originalText;
+      document.getElementById("result-category").textContent = data.category || "Not available";
+      const priority = data.priority || "Not available";
+      const priorityEl = document.getElementById("result-priority");
+      priorityEl.textContent = priority;
+      priorityEl.className = "inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg " + getPriorityBadgeClasses(priority);
+
+      const confidenceCard = document.getElementById("card-confidence");
+      const confidence = Number(data.confidence);
+      let confidenceText = "";
+      if (data.confidence !== null && data.confidence !== undefined && Number.isFinite(confidence)) {
+        const pct = Math.max(0, Math.min(100, Math.round(confidence * 100)));
+        document.getElementById("result-confidence-bar").style.width = pct + "%";
+        document.getElementById("result-confidence-value").textContent = pct + "%";
+        confidenceCard.classList.remove("hidden");
+        confidenceText = " with " + pct + "% confidence";
+      } else confidenceCard.classList.add("hidden");
+
+      const termsCard = document.getElementById("card-terms");
+      const termsBox = document.getElementById("result-terms");
+      termsBox.innerHTML = "";
+      const terms = Array.isArray(data.important_terms) ? data.important_terms : [];
+      if (terms.length) {
+        terms.forEach(term => {
+          const chip = document.createElement("span");
+          chip.className = "inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surface-lavender text-primary border border-primary/20";
+          chip.textContent = term;
+          termsBox.appendChild(chip);
+        });
+        termsCard.classList.remove("hidden");
+      } else termsCard.classList.add("hidden");
+      const termText = terms.length ? " Important terms: " + terms.join(", ") + "." : "";
+      document.getElementById("result-summary").textContent = "This enquiry is classified under \"" + data.category + "\" with \"" + priority + "\" priority" + confidenceText + "." + termText;
+      document.getElementById("prediction-results").classList.remove("hidden");
+    }
+
+    function handleClearEnquiry() {
+      document.getElementById("enquiry-input").value = "";
+      hideStatus();
+      document.getElementById("prediction-results").classList.add("hidden");
+    }
+
+    function formatMetric(value) {
+      return Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
+    }
+
+    function addCell(row, value, className) {
+      const cell = document.createElement("td");
+      cell.className = className || "px-space-md py-space-sm text-text-slate-muted";
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+
+    function renderEvaluation(data) {
+      const comparison = document.getElementById("comparison-body");
+      comparison.innerHTML = "";
+      ["accuracy", "precision", "recall", "f1"].forEach(key => {
+        const row = document.createElement("tr");
+        row.className = "hover:bg-surface-ice-blue/50";
+        addCell(row, key === "f1" ? "F1-score" : key.charAt(0).toUpperCase() + key.slice(1), "px-space-md py-space-sm font-medium text-text-slate-dark");
+        addCell(row, formatMetric(data.baseline[key]));
+        addCell(row, formatMetric(data.candidate[key]));
+        comparison.appendChild(row);
+      });
+
+      const matrixBody = document.getElementById("confusion-matrix-body");
+      matrixBody.innerHTML = "";
+      data.categories.forEach((category, i) => {
+        const row = document.createElement("tr");
+        const label = document.createElement("td");
+        label.className = "px-space-sm py-space-sm text-left font-medium text-text-slate-dark bg-surface-mint/40 border-r border-outline-variant";
+        label.textContent = category;
+        row.appendChild(label);
+        data.candidate.confusionMatrix[i].forEach(value => addCell(row, String(value), "px-space-sm py-space-sm"));
+        matrixBody.appendChild(row);
+      });
+
+      const perClassBody = document.getElementById("per-class-body");
+      perClassBody.innerHTML = "";
+      data.candidate.perClass.forEach(item => {
+        const row = document.createElement("tr");
+        row.className = "hover:bg-surface-ice-blue/50";
+        addCell(row, item.category, "px-space-md py-space-sm font-medium text-text-slate-dark");
+        addCell(row, formatMetric(item.precision));
+        addCell(row, formatMetric(item.recall));
+        addCell(row, formatMetric(item.f1));
+        addCell(row, String(item.support));
+        perClassBody.appendChild(row);
+      });
+
+      const errorBody = document.getElementById("error-analysis-body");
+      errorBody.innerHTML = "";
+      if (!data.errors || !data.errors.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.className = "px-space-md py-space-xl text-center text-body-md text-text-slate-muted";
+        cell.textContent = "No incorrect predictions were found in the held-out test examples.";
+        row.appendChild(cell);
+        errorBody.appendChild(row);
+      } else {
+        data.errors.forEach(item => {
+          const row = document.createElement("tr");
+          [item.actual, item.predicted, item.enquiry, item.observation].forEach(value => addCell(row, String(value || ""), "px-space-md py-space-sm text-body-sm text-text-slate-muted"));
+          errorBody.appendChild(row);
+        });
+      }
+      (data.observations || []).forEach((value, i) => {
+        const el = document.getElementById("observation-" + (i + 1));
+        if (el) el.textContent = value;
+      });
+      const status = document.getElementById("evaluation-status");
+      if (status) status.textContent = "Evaluation uses " + data.trainCount + " training examples and " + data.testCount + " held-out test examples from a synthetic labelled dataset.";
+    }
+
+    function loadEvaluationData() {
+      google.script.run
+        .withSuccessHandler(renderEvaluation)
+        .withFailureHandler(function(error) {
+          const status = document.getElementById("evaluation-status");
+          if (status) status.textContent = error && error.message ? error.message : "Evaluation data could not be loaded.";
+        })
+        .getEvaluationData();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadEvaluationData);
+  </script>
+</body></html>
+</body></html>
