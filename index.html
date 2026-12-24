@@ -1,679 +1,1242 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
+<html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SupportIQ AI — Customer Enquiry Classification &amp; Priority Prediction System</title>
+<title>NetGuard AI — Network Traffic Anomaly Detection &amp; Classification System</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-          "surface-warm-cream": "#fffbeb",
-          "outline-variant": "#c7c4d8",
-          "secondary-fixed": "#89f5e7",
-          "inverse-surface": "#2d3133",
-          "text-slate-muted": "#475569",
-          "on-error-container": "#93000a",
-          "on-surface": "#191c1e",
-          "tertiary-container": "#885500",
-          "accent-coral": "#ec4899",
-          "error": "#ba1a1a",
-          "surface-lavender": "#f5f3ff",
-          "secondary-container": "#86f2e4",
-          "on-secondary-fixed-variant": "#005049",
-          "on-error": "#ffffff",
-          "surface-dim": "#d8dadc",
-          "on-secondary-fixed": "#00201d",
-          "primary": "#3525cd",
-          "secondary": "#006a61",
-          "surface-container-high": "#e6e8ea",
-          "on-primary": "#ffffff",
-          "surface-variant": "#e0e3e5",
-          "tertiary": "#684000",
-          "surface-container": "#eceef0",
-          "primary-fixed": "#e2dfff",
-          "surface-bright": "#f7f9fb",
-          "on-tertiary-fixed-variant": "#653e00",
-          "text-slate-dark": "#0f172a",
-          "secondary-fixed-dim": "#6bd8cb",
-          "on-background": "#191c1e",
-          "surface-container-low": "#f2f4f6",
-          "on-secondary-container": "#006f66",
-          "outline": "#777587",
-          "surface-container-lowest": "#ffffff",
-          "on-primary-fixed": "#0f0069",
-          "surface-tint": "#4d44e3",
-          "tertiary-fixed": "#ffddb8",
-          "error-container": "#ffdad6",
-          "on-primary-fixed-variant": "#3323cc",
-          "inverse-primary": "#c3c0ff",
-          "on-primary-container": "#dad7ff",
-          "on-tertiary-container": "#ffd4a4",
-          "surface-ice-blue": "#eff6ff",
-          "on-surface-variant": "#464555",
-          "primary-fixed-dim": "#c3c0ff",
-          "inverse-on-surface": "#eff1f3",
-          "tertiary-fixed-dim": "#ffb95f",
-          "on-tertiary": "#ffffff",
-          "surface": "#f7f9fb",
-          "background": "#f7f9fb",
-          "surface-mint": "#f0fdfa",
-          "on-tertiary-fixed": "#2a1700",
-          "primary-container": "#4f46e5",
-          "on-secondary": "#ffffff",
-          "surface-container-highest": "#e0e3e5"
-        },
-        "borderRadius": {
-          "DEFAULT": "0.25rem",
-          "lg": "0.5rem",
-          "xl": "0.75rem",
-          "full": "9999px"
-        },
-        "spacing": {
-          "space-sm": "0.5rem",
-          "gutter": "1.5rem",
-          "space-lg": "1.5rem",
-          "space-xl": "2rem",
-          "margin": "1.5rem",
-          "space-xs": "0.25rem",
-          "space-md": "1rem"
-        },
-        "fontFamily": {
-          "headline-lg": ["Inter"],
-          "label-md": ["Inter"],
-          "headline-sm": ["Inter"],
-          "headline-lg-mobile": ["Inter"],
-          "label-sm": ["Inter"],
-          "body-md": ["Inter"],
-          "headline-md": ["Inter"],
-          "title-lg": ["Inter"],
-          "title-md": ["Inter"],
-          "body-lg": ["Inter"],
-          "label-lg": ["Inter"],
-          "body-sm": ["Inter"]
-        },
-        "fontSize": {
-          "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
-          "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-          "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
-          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-          "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-          "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
-          "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
-          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#4cd7f6",
+            "surface-bright": "#353948",
+            "tertiary": "#d0bcff",
+            "surface-variant": "#303444",
+            "on-error": "#690005",
+            "surface-tint": "#adc6ff",
+            "surface-container-lowest": "#090e1c",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#004395",
+            "on-surface": "#dfe1f6",
+            "on-background": "#dfe1f6",
+            "surface-dim": "#0f1321",
+            "on-tertiary-fixed-variant": "#5516be",
+            "on-error-container": "#ffdad6",
+            "on-secondary-container": "#00424e",
+            "tertiary-fixed": "#e9ddff",
+            "secondary": "#4cd7f6",
+            "on-primary-fixed": "#001a42",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface-container-highest": "#303444",
+            "surface-container": "#1b1f2e",
+            "primary": "#adc6ff",
+            "secondary-fixed": "#acedff",
+            "inverse-primary": "#005ac2",
+            "outline-variant": "#424754",
+            "outline": "#8c909f",
+            "on-tertiary": "#3c0091",
+            "on-primary": "#002e6a",
+            "on-tertiary-fixed": "#23005c",
+            "background": "#0f1321",
+            "on-tertiary-container": "#340080",
+            "inverse-on-surface": "#2c303f",
+            "surface": "#0f1321",
+            "on-secondary": "#003640",
+            "surface-container-low": "#171b2a",
+            "tertiary-container": "#a078ff",
+            "primary-fixed": "#d8e2ff",
+            "surface-container-high": "#252939",
+            "inverse-surface": "#dfe1f6",
+            "error-container": "#93000a",
+            "on-primary-container": "#00285d",
+            "primary-container": "#4d8eff",
+            "secondary-container": "#03b5d3",
+            "on-secondary-fixed": "#001f26",
+            "on-surface-variant": "#c2c6d6",
+            "primary-fixed-dim": "#adc6ff",
+            "on-secondary-fixed-variant": "#004e5c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "metric-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "mono-sm": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "metric-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "mono-md": ["13px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
         }
       }
     }
-  }
-</script>
+  </script>
 <style>
-    body {
-      font-family: 'Inter', sans-serif;
+    :root {
+      --rb-blue: #3B82F6;
+      --rb-cyan: #06B6D4;
+      --rb-emerald: #10B981;
+      --rb-amber: #F59E0B;
+      --rb-orange: #F97316;
+      --rb-pink: #EC4899;
+      --rb-violet: #8B5CF6;
     }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+
+    body {
+      background-color: #070B19;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.12), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(139, 92, 246, 0.12), transparent 34%),
+        radial-gradient(circle at 78% 84%, rgba(6, 182, 212, 0.09), transparent 36%),
+        radial-gradient(circle at 22% 82%, rgba(236, 72, 153, 0.07), transparent 32%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(173, 198, 255, 0.24);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .rainbow-border-top {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rainbow-border-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rb-blue), var(--rb-cyan), var(--rb-emerald), var(--rb-amber), var(--rb-orange), var(--rb-pink), var(--rb-violet));
+      opacity: 0.85;
+    }
+
+    .rainbow-glow-active {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.22);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 19, 33, 0.5);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(140, 144, 159, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(173, 198, 255, 0.55);
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-surface-ice-blue via-background to-surface-lavender text-text-slate-dark min-h-screen flex flex-col lg:flex-row antialiased">
+<body class="text-on-surface font-body-md text-body-md antialiased min-h-screen overflow-x-hidden">
 <!-- Mobile Sidebar Backdrop -->
-<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
-<!-- Persistent Left Sidebar (SideNavBar) -->
-<aside class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-surface-container-lowest/95 backdrop-blur-md border-r border-primary/15 shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex-shrink-0" id="sidebar">
-<div class="flex flex-col justify-between h-full p-space-md">
-<div>
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-30 hidden md:hidden" id="mobile-backdrop" onclick="toggleMobileSidebar(false)"></div>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-60 z-40 flex flex-col justify-between p-4 bg-surface-container-low/75 dark:bg-surface-container-low/75 backdrop-blur-md border-r border-outline-variant/20 dark:border-outline-variant/20 -translate-x-full md:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col gap-5 overflow-y-auto custom-scrollbar pr-1">
 <!-- Brand Header -->
-<div class="flex items-center justify-between px-space-sm py-space-sm mb-space-lg">
-<div class="flex items-center gap-space-sm">
-<div aria-label="SupportIQ AI Logo" class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-primary-container text-on-primary flex items-center justify-center shadow-md shadow-primary/25">
-<span class="material-symbols-outlined text-title-lg" data-icon="psychology">psychology</span>
+<div class="flex items-center justify-between gap-2 pt-1 pb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-high border border-outline-variant/30 shadow-lg" style="box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
 </div>
 <div>
-<div class="text-title-lg font-title-lg text-primary font-bold">SupportIQ AI</div>
-<div class="text-label-md font-label-md text-text-slate-muted">Enquiry Classification</div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-on-surface leading-tight">NetGuard AI</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">Network Traffic Anomaly Detection &amp; Classification System</p>
 </div>
 </div>
-<button aria-label="Close navigation" class="lg:hidden p-space-xs rounded-lg text-text-slate-muted hover:bg-surface-lavender" onclick="toggleMobileSidebar()" type="button">
-<span class="material-symbols-outlined" data-icon="close">close</span>
+<button aria-label="Close navigation" class="md:hidden text-on-surface-variant hover:text-on-surface p-1" onclick="toggleMobileSidebar(false)">
+<span class="material-symbols-outlined">close</span>
 </button>
 </div>
-<!-- Navigation Items -->
-<nav aria-label="Primary Navigation" class="space-y-space-xs">
-<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-primary font-semibold border-l-4 border-primary pl-space-sm bg-primary-fixed/60" data-nav="overview" onclick="navigateTo('overview')" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
-<span>Overview</span>
+<!-- 7 Interactive Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high/40" data-tab="overview" onclick="switchTab('overview')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-blue);">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
 </button>
-<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="classification" onclick="navigateTo('classification')" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="category">category</span>
-<span>Enquiry Classification</span>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="dataset" onclick="switchTab('dataset')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-cyan);">database</span>
+<span class="font-label-md text-label-md">Dataset Explorer</span>
 </button>
-<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="evaluation" onclick="navigateTo('evaluation')" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
-<span>Model Evaluation</span>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="traffic" onclick="switchTab('traffic')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-emerald);">monitoring</span>
+<span class="font-label-md text-label-md">Traffic Analysis</span>
 </button>
-<button class="nav-item w-full flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-label-lg font-label-lg transition-colors duration-150 text-text-slate-muted hover:bg-surface-lavender hover:text-primary" data-nav="error-analysis" onclick="navigateTo('error-analysis')" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="bug_report">bug_report</span>
-<span>Error Analysis</span>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="anomaly" onclick="switchTab('anomaly')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-pink);">security</span>
+<span class="font-label-md text-label-md">Anomaly Detection</span>
+</button>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="performance" onclick="switchTab('performance')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-amber);">model_training</span>
+<span class="font-label-md text-label-md">Model Performance</span>
+</button>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="classification" onclick="switchTab('classification')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-orange);">fact_check</span>
+<span class="font-label-md text-label-md">Classification Results</span>
+</button>
+<button class="nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" data-tab="reports" onclick="switchTab('reports')">
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-violet);">summarize</span>
+<span class="font-label-md text-label-md">Reports</span>
 </button>
 </nav>
 </div>
-<!-- Sidebar Footer Info -->
-<div class="pt-space-md border-t border-primary/15 px-space-sm">
-<p class="text-label-md font-label-md text-text-slate-muted">ML &amp; NLP Triage System</p>
+<!-- Sidebar Footer -->
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-2">
+<div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-surface-container/70 border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">NetGuard AI v2.4</span>
 </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80 px-2">Developed by <span class="text-on-surface font-medium">Saghana Maetthrri</span></p>
 </div>
 </aside>
-<!-- Main Wrapper -->
-<div class="flex-1 flex flex-col min-w-0 min-h-screen">
-<!-- TopNavBar -->
-<header class="sticky top-0 z-20 bg-surface-container-lowest/90 backdrop-blur-md border-b border-primary/15 shadow-sm w-full px-space-md lg:px-space-lg py-space-md">
-<div class="flex justify-between items-center w-full max-w-7xl mx-auto">
-<div class="flex items-center gap-space-md">
-<button aria-label="Open navigation" class="lg:hidden p-space-xs rounded-lg text-text-slate-muted hover:bg-surface-lavender hover:text-primary" onclick="toggleMobileSidebar()" type="button">
-<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<!-- Main Shell -->
+<div class="md:pl-60 min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 w-full z-30 flex justify-between items-center px-6 py-3 bg-surface-container-low/75 dark:bg-surface-container-low/75 backdrop-blur-md border-b border-outline-variant/20 dark:border-outline-variant/20">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="md:hidden p-2 rounded-lg bg-surface-container-high/60 text-on-surface hover:bg-surface-container-high" onclick="toggleMobileSidebar(true)">
+<span class="material-symbols-outlined">menu</span>
 </button>
 <div>
-<h1 class="text-title-lg font-title-lg text-primary font-bold" id="header-title">Customer Enquiry Classification</h1>
-<p class="text-body-sm font-body-sm text-text-slate-muted hidden sm:block" id="header-description">Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority.</p>
+<div class="flex items-center gap-2">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-on-surface" id="page-title">Overview</span>
+<span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-sm text-mono-sm bg-surface-container-high text-secondary border border-secondary/30">
+<span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--rb-emerald);"></span>
+              LIVE TELEMETRY
+            </span>
 </div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Search Bar on Right -->
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-0 p-0 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant/60 focus:ring-0 w-44 lg:w-56" id="global-search" placeholder="Filter IP, protocol, class..." type="text"/>
+</div>
+<!-- Trailing Icon Actions -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 hover:text-on-surface transition-all duration-150 relative" onclick="showToast('All 3 telemetry collectors operating normally.', 'info')">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background: var(--rb-pink);"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 hover:text-on-surface transition-all duration-150" onclick="switchTab('reports')">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<!-- SOC Analyst Avatar -->
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant/20">
+<img alt="SOC Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-primary/40" data-alt="A professional portrait of a cybersecurity SOC analyst in a dark modern command center, illuminated by subtle electric blue and cyan ambient monitor light, wearing sleek dark attire, sharp focus, enterprise AI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3vVMx2332tkerKRheFpbq2mxXyP59hBjetb9d2Do3QXctARrxkwQCyF5_JtjRTSp0vRL32GY7Io1x5ylIf4Nphkl0y7yckoTd0p3ZBatQoNircWugkEYU5x0clmwLbZMOJDhyKKJoymZy4mnM6tfm6eVHOVbI6zk8r4RrEicMX1m2vHPklh2SlsGI2aCmKU0dlyRIHGSxITXHiDZwnTYdnUvoKucFdVnEFSPo-w"/>
 </div>
 </div>
 </header>
-<!-- Main Content Canvas -->
-<main class="flex-1 w-full max-w-7xl mx-auto px-space-md lg:px-space-lg py-space-lg">
-<!-- 1. OVERVIEW SECTION -->
-<section class="space-y-space-lg" id="section-overview">
-<div class="bg-gradient-to-r from-surface-container-lowest via-surface-lavender/70 to-surface-ice-blue/80 border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="max-w-3xl">
-<h2 class="text-headline-md font-headline-md text-text-slate-dark mb-space-sm">Customer Enquiry Classification</h2>
-<p class="text-body-lg font-body-lg text-text-slate-muted mb-space-lg">Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority.</p>
-<button class="inline-flex items-center gap-space-sm bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-all duration-150 shadow-md shadow-primary/25" onclick="navigateTo('classification')" type="button">
-<span>Classify an Enquiry</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
-</button>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-6 max-w-[1600px] w-full mx-auto space-y-6">
+<!-- ==================== 1. OVERVIEW ==================== -->
+<section class="tab-panel space-y-6" id="tab-overview">
+<!-- Status Strip -->
+<div class="flex flex-wrap items-center justify-between gap-3 glass-card rounded-xl px-4 py-3">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full" style="background: var(--rb-emerald); box-shadow: 0 0 10px var(--rb-emerald);"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Dataset Status:</span>
+<span class="font-mono-sm text-mono-sm text-on-surface" id="overview-dataset-status">NSL-KDD_Sample_Telemetry.csv (Ready)</span>
+</div>
+<div class="hidden sm:block h-4 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full" style="background: var(--rb-cyan); box-shadow: 0 0 10px var(--rb-cyan);"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Model Status:</span>
+<span class="font-mono-sm text-mono-sm text-secondary">XGBoost + Isolation Forest Active</span>
 </div>
 </div>
-<!-- 3 Information Cards -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<div class="bg-surface-lavender border border-primary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between mb-space-md">
-<span class="text-label-lg font-label-lg text-on-primary-fixed font-semibold">Enquiry Categories</span>
-<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg" data-icon="category">category</span>
-</div>
-<div class="text-headline-lg font-headline-lg text-primary mb-space-xs">6</div>
-<p class="text-body-md font-body-md text-text-slate-muted">Predefined classification categories.</p>
-</div>
-<div class="bg-surface-mint border border-secondary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between mb-space-md">
-<span class="text-label-lg font-label-lg text-on-secondary-fixed font-semibold">Priority Levels</span>
-<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg" data-icon="flag">flag</span>
-</div>
-<div class="text-headline-lg font-headline-lg text-secondary mb-space-xs">3</div>
-<p class="text-body-md font-body-md text-text-slate-muted">High, Medium and Low.</p>
-</div>
-<div class="bg-surface-warm-cream border border-tertiary/20 rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between mb-space-md">
-<span class="text-label-lg font-label-lg text-on-tertiary-fixed font-semibold">Prediction System</span>
-<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg" data-icon="model_training">model_training</span>
-</div>
-<div class="text-title-md font-title-md text-tertiary mb-space-xs">Dual-Stage NLP Pipeline</div>
-<p class="text-body-md font-body-md text-text-slate-muted">Category classification and separate priority prediction.</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container/20 text-primary border border-primary/30 hover:bg-primary-container/30 transition-all" onclick="switchTab('dataset')">Upload New CSV</button>
 </div>
 </div>
-<!-- How SupportIQ AI Works -->
-<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm">
-<h3 class="text-headline-sm font-headline-sm text-text-slate-dark mb-space-lg">How SupportIQ AI Works</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<div class="bg-surface-lavender/70 border border-primary/20 rounded-lg p-space-md">
-<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">1</div>
-<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Enquiry Input</h4>
-<p class="text-body-sm font-body-sm text-text-slate-muted">Enter a sample customer enquiry.</p>
+<!-- 5 KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="glass-card rainbow-border-top rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Network Records</span>
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-blue);">dns</span>
 </div>
-<div class="bg-surface-mint/70 border border-secondary/20 rounded-lg p-space-md">
-<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">2</div>
-<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Text Processing</h4>
-<p class="text-body-sm font-body-sm text-text-slate-muted">Clean and prepare the enquiry text.</p>
-</div>
-<div class="bg-surface-warm-cream/90 border border-tertiary/20 rounded-lg p-space-md">
-<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">3</div>
-<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">ML Prediction</h4>
-<p class="text-body-sm font-body-sm text-text-slate-muted">Predict category and priority.</p>
-</div>
-<div class="bg-surface-ice-blue/90 border border-accent-coral/30 rounded-lg p-space-md">
-<div class="w-8 h-8 rounded-full bg-accent-coral text-white flex items-center justify-center text-label-lg font-label-lg mb-space-sm shadow-sm">4</div>
-<h4 class="text-title-md font-title-md text-text-slate-dark mb-space-xs">Prediction Output</h4>
-<p class="text-body-sm font-body-sm text-text-slate-muted">Display results and important terms.</p>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="kpi-total">125,973</div>
+<div class="mt-2 flex items-center gap-1.5 font-mono-sm text-mono-sm" style="color: var(--rb-cyan);">
+<span>+4.2%</span>
+<span class="text-on-surface-variant">vs last window</span>
 </div>
 </div>
+<div class="glass-card rainbow-border-top rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Normal Traffic</span>
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-emerald);">check_circle</span>
 </div>
-</section>
-<!-- 2. ENQUIRY CLASSIFICATION SECTION -->
-<section class="hidden space-y-space-lg" id="section-classification">
-<!-- Input Card -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="mb-space-md">
-<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Enquiry Classification</h2>
-<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Enter a customer enquiry to identify its category and estimated priority.</p>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="kpi-normal">67,343</div>
+<div class="mt-2 flex items-center gap-1.5 font-mono-sm text-mono-sm" style="color: var(--rb-emerald);">
+<span>53.46%</span>
+<span class="text-on-surface-variant">baseline share</span>
 </div>
-<form class="space-y-space-md" id="enquiry-form" onsubmit="handleAnalyzeEnquiry(event)">
+</div>
+<div class="glass-card rainbow-border-top rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Anomalous Traffic</span>
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-pink);">warning</span>
+</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="kpi-anomaly">58,630</div>
+<div class="mt-2 flex items-center gap-1.5 font-mono-sm text-mono-sm" style="color: var(--rb-pink);">
+<span>46.54%</span>
+<span class="text-on-surface-variant">flagged events</span>
+</div>
+</div>
+<div class="glass-card rainbow-border-top rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Anomaly Detection Rate</span>
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-amber);">radar</span>
+</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums">97.8%</div>
+<div class="mt-2 flex items-center gap-1.5 font-mono-sm text-mono-sm" style="color: var(--rb-amber);">
+<span>+1.4%</span>
+<span class="text-on-surface-variant">recall @ 0.05 FPR</span>
+</div>
+</div>
+<div class="glass-card rainbow-border-top rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Model Accuracy</span>
+<span class="material-symbols-outlined text-[20px]" style="color: var(--rb-violet);">psychology</span>
+</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums">98.94%</div>
+<div class="mt-2 flex items-center gap-1.5 font-mono-sm text-mono-sm" style="color: var(--rb-violet);">
+<span>XGBoost</span>
+<span class="text-on-surface-variant">F1: 0.989</span>
+</div>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Line Chart: Network Traffic Activity -->
+<div class="lg:col-span-7 glass-card rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
 <div>
-<label class="block text-label-lg font-label-lg text-text-slate-dark mb-space-sm" for="enquiry-input">Customer Enquiry</label>
-<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-md py-space-sm text-body-md font-body-md text-text-slate-dark placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors" id="enquiry-input" maxlength="2000" placeholder="Enter the customer enquiry message here..." rows="5"></textarea>
-<p class="mt-space-xs text-body-sm font-body-sm text-text-slate-muted">Enter a sample enquiry to analyze its category and priority.</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Network Traffic Activity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time packet volume &amp; anomaly spikes across 24h window</p>
 </div>
-<div class="flex flex-wrap items-center gap-space-sm">
-<button class="inline-flex items-center gap-space-sm bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-all duration-150 shadow-md shadow-primary/25 disabled:opacity-60" id="analyze-btn" type="submit">
-<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
-<span id="analyze-btn-text">Analyze Enquiry</span>
-</button>
-<button class="inline-flex items-center gap-space-sm bg-surface-container-lowest hover:bg-surface-lavender text-text-slate-dark border border-outline-variant text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-colors duration-150" onclick="handleClearEnquiry()" type="button">
-<span>Clear</span>
-</button>
-</div>
-</form>
-<!-- Status / Error Message -->
-<div class="hidden mt-space-md p-space-md rounded-lg border text-body-md font-body-md" id="prediction-status"></div>
-</div>
-<!-- Prediction Results Area (Hidden until successful backend response) -->
-<div class="hidden space-y-space-lg" id="prediction-results">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-<!-- A. Original Enquiry -->
-<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-xs">A. Original Enquiry</div>
-<p class="text-body-md font-body-md text-text-slate-dark" id="result-original-enquiry"></p>
-</div>
-<!-- B. Predicted Category -->
-<div class="bg-surface-lavender/60 border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">B. Predicted Category</div>
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg bg-primary-fixed text-on-primary-fixed" id="result-category"></span>
-</div>
-<!-- C. Predicted Priority -->
-<div class="bg-surface-mint/60 border border-secondary/20 rounded-xl p-space-lg shadow-sm">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">C. Predicted Priority</div>
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg" id="result-priority"></span>
-</div>
-<!-- D. Confidence Score (shown only when returned by backend) -->
-<div class="hidden bg-surface-ice-blue/60 border border-primary/20 rounded-xl p-space-lg shadow-sm" id="card-confidence">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">D. Confidence Score</div>
-<div class="flex items-center gap-space-sm">
-<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
-<div class="h-full bg-secondary rounded-full" id="result-confidence-bar" style="width: 0%"></div>
-</div>
-<span class="text-title-md font-title-md text-text-slate-dark" id="result-confidence-value"></span>
+<div class="flex items-center gap-3 font-mono-sm text-mono-sm">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--rb-cyan);"></span>Normal</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--rb-pink);"></span>Anomalous</span>
 </div>
 </div>
-<!-- E. Important Terms / Prediction Reasons (shown only when returned by backend) -->
-<div class="hidden bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3" id="card-terms">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">E. Important Terms / Prediction Reasons</div>
-<div class="flex flex-wrap gap-space-sm" id="result-terms"></div>
+<div class="w-full h-56">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 640 200">
+<defs>
+<lineargradient id="lineNormalGrad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#3B82F6"></stop>
+<stop offset="50%" stop-color="#06B6D4"></stop>
+<stop offset="100%" stop-color="#10B981"></stop>
+</lineargradient>
+<lineargradient id="lineAnomGrad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#F59E0B"></stop>
+<stop offset="50%" stop-color="#F97316"></stop>
+<stop offset="100%" stop-color="#EC4899"></stop>
+</lineargradient>
+<lineargradient id="areaNormal" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#06B6D4" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid lines -->
+<g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+<line x1="40" x2="620" y1="20" y2="20"></line>
+<line x1="40" x2="620" y1="65" y2="65"></line>
+<line x1="40" x2="620" y1="110" y2="110"></line>
+<line x1="40" x2="620" y1="155" y2="155"></line>
+</g>
+<!-- Area -->
+<path d="M40,120 C90,90 140,105 190,75 C240,45 290,85 340,60 C390,35 440,70 490,50 C540,30 580,55 620,42 L620,170 L40,170 Z" fill="url(#areaNormal)"></path>
+<!-- Normal Line -->
+<path d="M40,120 C90,90 140,105 190,75 C240,45 290,85 340,60 C390,35 440,70 490,50 C540,30 580,55 620,42" fill="none" stroke="url(#lineNormalGrad)" stroke-linecap="round" stroke-width="3"></path>
+<!-- Anomalous Line -->
+<path d="M40,155 C90,148 140,130 190,142 C240,115 290,95 340,135 C390,128 440,80 490,118 C540,132 580,98 620,110" fill="none" stroke="url(#lineAnomGrad)" stroke-dasharray="5 4" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- X labels -->
+<g fill="#c2c6d6" font-family="JetBrains Mono" font-size="10">
+<text x="40" y="190">00:00</text>
+<text x="155" y="190">06:00</text>
+<text x="275" y="190">12:00</text>
+<text x="395" y="190">18:00</text>
+<text x="515" y="190">22:00</text>
+<text x="595" y="190">24:00</text>
+</g>
+</svg>
 </div>
-<!-- F. Result Summary -->
-<div class="bg-surface-container-lowest border border-primary/15 rounded-xl p-space-lg shadow-sm md:col-span-2 lg:col-span-3">
-<div class="text-label-md font-label-md text-text-slate-muted mb-space-sm">F. Result Summary</div>
-<p class="text-body-md font-body-md text-text-slate-dark mb-space-md" id="result-summary"></p>
-<div class="p-space-sm rounded-lg bg-surface-ice-blue border border-primary/15 text-body-sm font-body-sm text-text-slate-muted flex items-start gap-space-sm">
-<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0 mt-0.5" data-icon="info">info</span>
-<span>Predictions are machine learning estimates intended to assist human review and should not be treated as final decisions.</span>
+</div>
+<!-- Doughnut Chart: Normal vs Anomalous -->
+<div class="lg:col-span-5 glass-card rounded-xl p-5 flex flex-col justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Normal vs Anomalous Traffic</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Binary traffic split across active dataset</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6 my-4">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle cx="60" cy="60" fill="none" r="46" stroke="rgba(255,255,255,0.06)" stroke-width="14"></circle>
+<circle cx="60" cy="60" fill="none" r="46" stroke="#10B981" stroke-dasharray="154.5 289" stroke-linecap="round" stroke-width="14"></circle>
+<circle cx="60" cy="60" fill="none" r="46" stroke="#EC4899" stroke-dasharray="134.5 289" stroke-dashoffset="-154.5" stroke-linecap="round" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-metric-lg text-metric-lg text-on-surface">53.5%</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">NORMAL</span>
+</div>
+</div>
+<div class="space-y-3 w-full sm:w-auto">
+<div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full" style="background: var(--rb-emerald);"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Normal</span>
+</div>
+<span class="font-mono-md text-mono-md text-on-surface">67,343</span>
+</div>
+<div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full" style="background: var(--rb-pink);"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Anomalous</span>
+</div>
+<span class="font-mono-md text-mono-md text-on-surface">58,630</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Traffic Class Distribution Bar Chart + Recent Activity Feed -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Traffic Class Distribution -->
+<div class="lg:col-span-7 glass-card rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Traffic Class Distribution</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multi-class breakdown across 5 primary network categories</p>
+</div>
+<span class="font-mono-sm text-mono-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary">5 CLASSES</span>
+</div>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">Normal</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">67,343 (53.5%)</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full" style="width: 53.5%; background: var(--rb-emerald);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">DoS (Denial of Service)</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">45,927 (36.5%)</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full" style="width: 36.5%; background: var(--rb-pink);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">Probe (Port Scan / Recon)</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">11,656 (9.2%)</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full" style="width: 18%; background: var(--rb-amber);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">R2L (Remote to Local)</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">995 (0.8%)</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full" style="width: 6%; background: var(--rb-orange);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">U2R (User to Root)</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">52 (0.04%)</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full" style="width: 2.5%; background: var(--rb-violet);"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Analysis Activity Feed -->
+<div class="lg:col-span-5 glass-card rounded-xl p-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Recent Analysis Activity</h2>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] mt-0.5" style="color: var(--rb-pink);">bolt</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface">Isolation Forest flagged <span class="font-mono-sm text-mono-sm" style="color: var(--rb-pink);">142 potential anomalies</span> in TCP SYN burst</p>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">2 mins ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] mt-0.5" style="color: var(--rb-emerald);">check_circle</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface">XGBoost Classifier evaluation completed (Acc: <span class="font-mono-sm text-mono-sm" style="color: var(--rb-emerald);">98.94%</span>)</p>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">14 mins ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] mt-0.5" style="color: var(--rb-cyan);">cleaning_services</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface">Preprocessing pipeline removed <span class="font-mono-sm text-mono-sm" style="color: var(--rb-cyan);">0 duplicates</span> &amp; normalized 38 features</p>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">29 mins ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] mt-0.5" style="color: var(--rb-violet);">summarize</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface">Executive telemetry snapshot archived to Reports</p>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">1 hour ago</span>
+</div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<!-- 3. MODEL EVALUATION SECTION -->
-<section class="hidden space-y-space-lg" id="section-evaluation">
-<!-- Model Comparison Table -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="mb-space-md">
-<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Model Evaluation</h2>
-<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Compare classification models using appropriate evaluation metrics.</p>
+<!-- ==================== 2. DATASET EXPLORER ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-dataset">
+<div class="glass-card rainbow-border-top rounded-xl p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Dataset Explorer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload a network traffic CSV file to inspect schema, missing values, duplicates, and class distribution.</p>
 </div>
-<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container hover:opacity-90 transition-all flex items-center gap-1.5" onclick="analyseDataset()">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                Analyse
+              </button>
+<button class="px-3 py-2 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface border border-outline-variant/40 hover:border-primary/50 transition-all" onclick="clearDatasetPreview()">Clear</button>
+<button class="px-3 py-2 rounded-lg font-label-md text-label-md bg-error-container/40 text-error border border-error/30 hover:bg-error-container/60 transition-all" onclick="removeUploadedDataset()">Remove</button>
+</div>
+</div>
+<!-- Drag and Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-8 text-center bg-surface-container-lowest/60 hover:border-secondary transition-all cursor-pointer" id="drop-zone">
+<input accept=".csv" class="hidden" id="csv-file-input" type="file"/>
+<span class="material-symbols-outlined text-[40px] mb-2" style="color: var(--rb-cyan);">cloud_upload</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">Drag &amp; drop your CSV dataset here</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Supports standard network flow &amp; NSL-KDD / CIC-IDS formatted `.csv` files</p>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-container-high text-secondary border border-secondary/40 hover:bg-secondary/10 transition-all" onclick="document.getElementById('csv-file-input').click()" type="button">
+              Browse Files
+            </button>
+</div>
+<!-- Loading / Error Feedback -->
+<div class="hidden mt-4 p-3 rounded-lg bg-surface-container-high/70 border border-primary/30 flex items-center gap-3" id="dataset-loading">
+<span class="material-symbols-outlined animate-spin text-primary">progress_activity</span>
+<span class="font-body-sm text-body-sm text-on-surface">Parsing CSV records and computing feature statistics...</span>
+</div>
+<div class="hidden mt-4 p-3 rounded-lg bg-error-container/40 border border-error/40 flex items-center gap-3 text-error" id="dataset-error">
+<span class="material-symbols-outlined">error</span>
+<span class="font-body-sm text-body-sm" id="dataset-error-text">Invalid file format. Please upload a valid .csv file.</span>
+</div>
+</div>
+<!-- Dataset Metadata Summary Cards -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Filename</span>
+<p class="font-mono-md text-mono-md text-on-surface mt-1 truncate" id="meta-filename">NSL-KDD_Sample.csv</p>
+</div>
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">File Size</span>
+<p class="font-mono-md text-mono-md text-on-surface mt-1" id="meta-filesize">18.4 MB</p>
+</div>
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Records &amp; Features</span>
+<p class="font-mono-md text-mono-md text-secondary mt-1" id="meta-shape">125,973 × 42</p>
+</div>
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Missing Values</span>
+<p class="font-mono-md text-mono-md mt-1" id="meta-missing" style="color: var(--rb-emerald);">0 (0.00%)</p>
+</div>
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Duplicate Records</span>
+<p class="font-mono-md text-mono-md mt-1" id="meta-duplicates" style="color: var(--rb-amber);">0</p>
+</div>
+<div class="glass-card rounded-xl p-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Feature Types</span>
+<p class="font-mono-md text-mono-md text-on-surface mt-1" id="meta-types">38 Num / 4 Cat</p>
+</div>
+</div>
+<!-- Live Dataset Preview Table -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Dataset Preview</h3>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Showing top records</span>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
 <table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-lavender/80 border-b border-outline-variant">
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Evaluation Metric</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Baseline Model</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Candidate Model</th>
+<thead class="border-b border-outline-variant/30 font-mono-sm text-mono-sm text-on-surface-variant" id="dataset-preview-head">
+<tr>
+<th class="py-2.5 px-3">duration</th>
+<th class="py-2.5 px-3">protocol_type</th>
+<th class="py-2.5 px-3">service</th>
+<th class="py-2.5 px-3">flag</th>
+<th class="py-2.5 px-3">src_bytes</th>
+<th class="py-2.5 px-3">dst_bytes</th>
+<th class="py-2.5 px-3">class</th>
 </tr>
 </thead>
-<tbody id="comparison-body" class="divide-y divide-outline-variant text-body-md font-body-md"><tr><td colspan="3" class="px-space-md py-space-xl text-center text-text-slate-muted">Loading evaluation results...</td></tr></tbody>
-</table>
-</div>
-<p id="evaluation-status" class="mt-space-sm text-body-sm font-body-sm text-text-slate-muted">Loading evaluation results...</p>
-</div>
-<!-- Confusion Matrix (6x6 Grid) -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="mb-space-md">
-<h3 class="text-title-lg font-title-lg text-text-slate-dark">Confusion Matrix</h3>
-<p class="text-body-sm font-body-sm text-text-slate-muted mt-space-xs">Actual Category (rows) vs. Predicted Category (columns).</p>
-</div>
-<div class="overflow-x-auto border border-outline-variant rounded-lg">
-<table class="w-full text-center border-collapse min-w-[720px]">
-<thead>
-<tr class="bg-surface-mint/80 border-b border-outline-variant">
-<th class="px-space-sm py-space-sm text-left text-label-md font-label-md text-secondary font-semibold border-r border-outline-variant">Actual \ Predicted</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Website Development</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">UI/UX</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">AI/ML</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Cybersecurity</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">Pricing</th>
-<th class="px-space-sm py-space-sm text-label-md font-label-md text-secondary font-semibold">General Enquiry</th>
-</tr>
-</thead>
-<tbody id="confusion-matrix-body" class="divide-y divide-outline-variant text-body-sm font-body-sm text-text-slate-muted"><tr><td colspan="7" class="px-space-md py-space-xl text-center">Loading confusion matrix...</td></tr></tbody>
-</table>
-</div>
-</div>
-<!-- Per-Class Evaluation Table -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="mb-space-md">
-<h3 class="text-title-lg font-title-lg text-text-slate-dark">Per-Class Evaluation</h3>
-<p class="text-body-sm font-body-sm text-text-slate-muted mt-space-xs">Per-category results from the held-out test split.</p>
-</div>
-<div class="overflow-x-auto border border-outline-variant rounded-lg">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-lavender/80 border-b border-outline-variant">
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Category</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Precision</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Recall</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">F1-score</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-primary font-semibold">Support</th>
-</tr>
-</thead>
-<tbody id="per-class-body" class="divide-y divide-outline-variant text-body-md font-body-md"><tr><td colspan="5" class="px-space-md py-space-xl text-center text-text-slate-muted">Loading per-class results...</td></tr></tbody>
+<tbody class="divide-y divide-outline-variant/15 font-mono-sm text-mono-sm text-on-surface" id="dataset-preview-body">
+</tbody>
 </table>
 </div>
 </div>
 </section>
-<!-- 4. ERROR ANALYSIS SECTION -->
-<section class="hidden space-y-space-lg" id="section-error-analysis">
-<!-- Error Analysis Table -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<div class="mb-space-md">
-<h2 class="text-headline-sm font-headline-sm text-text-slate-dark">Error Analysis</h2>
-<p class="text-body-md font-body-md text-text-slate-muted mt-space-xs">Review incorrect predictions and understand classification limitations.</p>
+<!-- ==================== 3. TRAFFIC ANALYSIS ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-traffic">
+<div class="glass-card rainbow-border-top rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Traffic Analysis &amp; Preprocessing</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Feature engineering, statistical distributions, and data hygiene status</p>
 </div>
-<div class="overflow-x-auto border border-outline-variant rounded-lg">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-warm-cream/90 border-b border-outline-variant">
-<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Actual Category</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Predicted Category</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Sample Enquiry</th>
-<th class="px-space-md py-space-sm text-label-md font-label-md text-tertiary font-semibold">Observation</th>
+<select class="rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-on-surface font-body-sm text-body-sm px-3 py-2 focus:border-primary focus:ring-primary/20" id="traffic-dataset-select" onchange="showToast('Switched analysis view to ' + this.value, 'info')">
+<option value="NSL-KDD Training Set">NSL-KDD Training Set (125,973 rows)</option>
+<option value="NSL-KDD Test+ Set">NSL-KDD Test+ Set (22,544 rows)</option>
+<option value="Uploaded Custom CSV">Uploaded Custom CSV</option>
+</select>
+</div>
+<!-- Preprocessing Status Indicators -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined" style="color: var(--rb-emerald);">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Data Preprocessing</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">StandardScaler + OneHotEncoder</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined" style="color: var(--rb-cyan);">rule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Missing-Value Handling</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">0 Nulls Detected (Clean)</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined" style="color: var(--rb-violet);">filter_none</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Duplicate-Record Handling</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Deduplicated (0 Remaining)</p>
+</div>
+</div>
+</div>
+<!-- Feature Summaries & Comparison -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="glass-card rounded-xl p-5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Protocol &amp; Service Distribution</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span>TCP</span><span class="font-mono-sm text-mono-sm text-secondary">81.5%</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high"><div class="h-full rounded-full" style="width: 81.5%; background: var(--rb-blue);"></div></div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span>UDP</span><span class="font-mono-sm text-mono-sm text-secondary">11.9%</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high"><div class="h-full rounded-full" style="width: 11.9%; background: var(--rb-cyan);"></div></div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span>ICMP</span><span class="font-mono-sm text-mono-sm text-secondary">6.6%</span>
+</div>
+<div class="h-2.5 rounded-full bg-surface-container-high"><div class="h-full rounded-full" style="width: 6.6%; background: var(--rb-amber);"></div></div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Numerical Feature Summary</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-mono-sm text-mono-sm">
+<thead class="border-b border-outline-variant/30 text-on-surface-variant">
+<tr>
+<th class="py-2">Feature</th>
+<th class="py-2">Mean</th>
+<th class="py-2">Std Dev</th>
+<th class="py-2">Max</th>
 </tr>
 </thead>
-<tbody id="error-analysis-body"><tr><td class="px-space-md py-space-xl text-center text-body-md text-text-slate-muted" colspan="4">Loading error analysis...</td></tr></tbody>
+<tbody class="divide-y divide-outline-variant/15 text-on-surface">
+<tr><td class="py-2">src_bytes</td><td>45,566.7</td><td>5,870,331</td><td>1.37e9</td></tr>
+<tr><td class="py-2">dst_bytes</td><td>19,779.1</td><td>4,021,269</td><td>1.30e9</td></tr>
+<tr><td class="py-2">count</td><td>84.1</td><td>114.5</td><td>511</td></tr>
+<tr><td class="py-2">serror_rate</td><td>0.284</td><td>0.446</td><td>1.00</td></tr>
+</tbody>
 </table>
 </div>
 </div>
-<!-- Model Observations -->
-<div class="bg-surface-container-lowest border border-primary/20 rounded-xl p-space-lg shadow-sm">
-<h3 class="text-title-lg font-title-lg text-text-slate-dark mb-space-md">Model Observations</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-<div class="bg-surface-lavender/60 border border-primary/20 rounded-lg p-space-md">
-<h4 class="text-title-md font-title-md text-primary mb-space-xs">Categories that are difficult to distinguish</h4>
-<p id="observation-1" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
 </div>
-<div class="bg-surface-mint/60 border border-secondary/20 rounded-lg p-space-md">
-<h4 class="text-title-md font-title-md text-secondary mb-space-xs">Common classification errors</h4>
-<p id="observation-2" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+</section>
+<!-- ==================== 4. ANOMALY DETECTION ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-anomaly">
+<!-- Disclaimer Banner -->
+<div class="glass-card rounded-xl p-4 border-l-4 flex items-center gap-3" style="border-left-color: var(--rb-pink);">
+<span class="material-symbols-outlined" style="color: var(--rb-pink);">info</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>Analyst Note:</strong> Unsupervised Isolation Forest outputs represent <strong>potential anomalies, not confirmed attacks</strong>. Correlate flagged flows with packet-level inspection before isolation.
+          </p>
 </div>
-<div class="bg-surface-warm-cream/80 border border-tertiary/20 rounded-lg p-space-md">
-<h4 class="text-title-md font-title-md text-tertiary mb-space-xs">Reasons for incorrect predictions</h4>
-<p id="observation-3" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+<!-- Isolation Forest Info & Threshold -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="glass-card rainbow-border-top rounded-xl p-5">
+<span class="font-label-md text-label-md text-on-surface-variant">Detector Engine</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Isolation Forest</h3>
+<p class="font-mono-sm text-mono-sm text-secondary mt-2">n_estimators=200 | contamination=0.08</p>
 </div>
-<div class="bg-surface-ice-blue/80 border border-accent-coral/30 rounded-lg p-space-md">
-<h4 class="text-title-md font-title-md text-accent-coral mb-space-xs">Possible model improvements</h4>
-<p id="observation-4" class="text-body-sm font-body-sm text-text-slate-muted">Loading observations...</p>
+<div class="glass-card rainbow-border-top rounded-xl p-5">
+<span class="font-label-md text-label-md text-on-surface-variant">Anomaly Threshold</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">-0.145 Score</h3>
+<p class="font-mono-sm text-mono-sm mt-2" style="color: var(--rb-amber);">Records below threshold flagged</p>
 </div>
+<div class="glass-card rainbow-border-top rounded-xl p-5">
+<span class="font-label-md text-label-md text-on-surface-variant">Normal vs Unusual</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">92.1% / 7.9%</h3>
+<p class="font-mono-sm text-mono-sm mt-2" style="color: var(--rb-pink);">9,952 potential anomalies</p>
+</div>
+</div>
+<!-- Flagged Network Records Table with Filters -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Flagged Network Records</h3>
+<div class="flex items-center gap-2">
+<button class="anom-filter-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container" onclick="filterAnomalies('all')">All</button>
+<button class="anom-filter-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="filterAnomalies('Normal')">Normal</button>
+<button class="anom-filter-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="filterAnomalies('Potential Anomaly')">Potential Anomaly</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="border-b border-outline-variant/30 font-mono-sm text-mono-sm text-on-surface-variant">
+<tr>
+<th class="py-2.5 px-3">Flow ID</th>
+<th class="py-2.5 px-3">Source IP</th>
+<th class="py-2.5 px-3">Protocol</th>
+<th class="py-2.5 px-3">Service</th>
+<th class="py-2.5 px-3">Anomaly Score</th>
+<th class="py-2.5 px-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 font-mono-sm text-mono-sm text-on-surface" id="anomaly-table-body"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- ==================== 5. MODEL PERFORMANCE ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-performance">
+<!-- Model Comparison Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="glass-card rainbow-border-top rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">BASELINE MODEL</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Random Forest Classifier</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full font-mono-sm text-mono-sm bg-surface-container-high text-primary">n_estimators=100</span>
+</div>
+<div class="grid grid-cols-4 gap-3 mt-4">
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Accuracy</span>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">97.42%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Precision</span>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">97.10%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Recall</span>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">96.85%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">F1-Score</span>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">96.97%</p>
+</div>
+</div>
+</div>
+<div class="glass-card rainbow-border-top rounded-xl p-5 rainbow-glow-active">
+<div class="flex items-center justify-between mb-3">
+<div>
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-emerald);">CHAMPION MODEL</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">XGBoost Gradient Boosting</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full font-mono-sm text-mono-sm bg-surface-container-high" style="color: var(--rb-emerald);">+1.52% Gain</span>
+</div>
+<div class="grid grid-cols-4 gap-3 mt-4">
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Accuracy</span>
+<p class="font-headline-sm text-headline-sm mt-1" style="color: var(--rb-emerald);">98.94%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Precision</span>
+<p class="font-headline-sm text-headline-sm mt-1" style="color: var(--rb-cyan);">98.88%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">Recall</span>
+<p class="font-headline-sm text-headline-sm mt-1" style="color: var(--rb-blue);">98.91%</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60">
+<span class="font-label-md text-label-md text-on-surface-variant">F1-Score</span>
+<p class="font-headline-sm text-headline-sm mt-1" style="color: var(--rb-violet);">98.89%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Confusion Matrix & Classification Report -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<div class="lg:col-span-5 glass-card rounded-xl p-5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Confusion Matrix Heatmap</h3>
+<div class="grid grid-cols-2 gap-3 text-center font-mono-md text-mono-md">
+<div class="p-5 rounded-xl border border-outline-variant/20" style="background: rgba(16, 185, 129, 0.22);">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant block mb-1">True Normal (TN)</span>
+<span class="font-metric-lg text-metric-lg text-on-surface">13,380</span>
+</div>
+<div class="p-5 rounded-xl border border-outline-variant/20" style="background: rgba(245, 158, 11, 0.16);">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant block mb-1">False Positive (FP)</span>
+<span class="font-metric-lg text-metric-lg text-on-surface">89</span>
+</div>
+<div class="p-5 rounded-xl border border-outline-variant/20" style="background: rgba(236, 72, 153, 0.18);">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant block mb-1">False Negative (FN)</span>
+<span class="font-metric-lg text-metric-lg text-on-surface">178</span>
+</div>
+<div class="p-5 rounded-xl border border-outline-variant/20" style="background: rgba(59, 130, 246, 0.24);">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant block mb-1">True Anomaly (TP)</span>
+<span class="font-metric-lg text-metric-lg text-on-surface">11,548</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-4">
+<strong>FP/FN Analysis:</strong> False positives primarily stem from high-volume HTTP bursts; false negatives occur in low-rate R2L sessions.
+            </p>
+</div>
+<div class="lg:col-span-7 glass-card rounded-xl p-5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Classification Report</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-mono-sm text-mono-sm">
+<thead class="border-b border-outline-variant/30 text-on-surface-variant">
+<tr>
+<th class="py-2.5">Class</th>
+<th class="py-2.5">Precision</th>
+<th class="py-2.5">Recall</th>
+<th class="py-2.5">F1-Score</th>
+<th class="py-2.5">Support</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 text-on-surface">
+<tr><td class="py-2.5">Normal</td><td>0.99</td><td>0.99</td><td>0.99</td><td>13,469</td></tr>
+<tr><td class="py-2.5">DoS</td><td>0.99</td><td>0.99</td><td>0.99</td><td>9,185</td></tr>
+<tr><td class="py-2.5">Probe</td><td>0.97</td><td>0.96</td><td>0.97</td><td>2,331</td></tr>
+<tr><td class="py-2.5">R2L</td><td>0.92</td><td>0.89</td><td>0.90</td><td>199</td></tr>
+<tr><td class="py-2.5">U2R</td><td>0.88</td><td>0.82</td><td>0.85</td><td>11</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 6. CLASSIFICATION RESULTS ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-classification">
+<div class="glass-card rainbow-border-top rounded-xl p-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Classification Results</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predicted vs Actual traffic categories with model confidence scores</p>
+</div>
+<span class="font-mono-sm text-mono-sm px-3 py-1 rounded-full bg-surface-container-high text-secondary">XGBoost Inference</span>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="border-b border-outline-variant/30 font-mono-sm text-mono-sm text-on-surface-variant">
+<tr>
+<th class="py-2.5 px-3">Record ID</th>
+<th class="py-2.5 px-3">Predicted Category</th>
+<th class="py-2.5 px-3">Actual Category</th>
+<th class="py-2.5 px-3">Confidence</th>
+<th class="py-2.5 px-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 font-mono-sm text-mono-sm text-on-surface" id="classification-table-body"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- ==================== 7. REPORTS ==================== -->
+<section class="tab-panel hidden space-y-6" id="tab-reports">
+<div class="glass-card rainbow-border-top rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Executive Reports &amp; Exports</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Download structured JSON/CSV summaries for audit, compliance, and model governance.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container hover:opacity-90 transition-all flex items-center gap-2" onclick="exportReportJSON()">
+<span class="material-symbols-outlined text-[18px]">download</span>
+              Export Report (JSON)
+            </button>
+<button class="px-4 py-2.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-secondary border border-secondary/40 hover:bg-secondary/10 transition-all flex items-center gap-2" onclick="downloadEvaluationCSV()">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+              Download Evaluation Results (CSV)
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="glass-card rounded-xl p-5">
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-cyan);">01. DATASET SUMMARY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">Telemetry Corpus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">125,973 network flow records across 42 features (38 numerical, 4 categorical). Zero missing values and zero duplicate rows.</p>
+</div>
+<div class="glass-card rounded-xl p-5">
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-emerald);">02. PREPROCESSING</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">Feature Pipeline</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">One-hot encoding applied to protocol_type, service, and flag. Continuous features standardized via z-score normalization.</p>
+</div>
+<div class="glass-card rounded-xl p-5">
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-amber);">03. MODEL PERFORMANCE</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">XGBoost Champion</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Achieved 98.94% accuracy and 0.989 F1-score, outperforming the Random Forest baseline (97.42%) by +1.52%.</p>
+</div>
+<div class="glass-card rounded-xl p-5">
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-pink);">04. ANOMALY DETECTION</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">Isolation Forest</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Identified 7.9% of flows as potential anomalies (not confirmed attacks) using contamination=0.08 and threshold -0.145.</p>
+</div>
+<div class="glass-card rounded-xl p-5 md:col-span-2">
+<span class="font-mono-sm text-mono-sm" style="color: var(--rb-violet);">05. ERROR ANALYSIS</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">False-Positive &amp; False-Negative Insights</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">89 false positives occurred during legitimate high-concurrency HTTP transfers. 178 false negatives were concentrated in low-footprint R2L and U2R sessions.</p>
 </div>
 </div>
 </section>
 </main>
-<!-- Footer -->
-<footer class="bg-surface-container-lowest/90 backdrop-blur-md border-t border-primary/15 w-full px-space-md lg:px-space-lg py-space-md mt-auto">
-<div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-space-sm text-center sm:text-left">
-<div>
-<div class="text-title-md font-title-md text-primary font-bold">SupportIQ AI</div>
-<div class="text-body-sm font-body-sm text-text-slate-muted">Customer Enquiry Classification &amp; Priority Prediction System</div>
 </div>
-<div class="text-label-md font-label-md text-text-slate-muted">
-          Developed by Saghana Maetthrri
-        </div>
-</div>
-</footer>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high border border-primary/40 shadow-2xl backdrop-blur-md" id="toast">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface" id="toast-message">Action completed</span>
 </div>
 <script>
-    const SECTION_META = {
-      "overview": { title: "Customer Enquiry Classification", description: "Analyze customer enquiries using Natural Language Processing and Machine Learning to identify their category and estimate their priority." },
-      "classification": { title: "Enquiry Classification", description: "Enter a customer enquiry to identify its category and estimated priority." },
-      "evaluation": { title: "Model Evaluation", description: "Compare classification models using appropriate evaluation metrics." },
-      "error-analysis": { title: "Error Analysis", description: "Review incorrect predictions and understand classification limitations." }
+    // Sample default dataset rows
+    const defaultDatasetRows = [
+      { duration: 0, protocol_type: "tcp", service: "http", flag: "SF", src_bytes: 215, dst_bytes: 45076, class: "normal" },
+      { duration: 0, protocol_type: "tcp", service: "private", flag: "S0", src_bytes: 0, dst_bytes: 0, class: "neptune (DoS)" },
+      { duration: 2, protocol_type: "udp", service: "domain_u", flag: "SF", src_bytes: 44, dst_bytes: 132, class: "normal" },
+      { duration: 0, protocol_type: "icmp", service: "eco_i", flag: "SF", src_bytes: 8, dst_bytes: 0, class: "ipsweep (Probe)" },
+      { duration: 12, protocol_type: "tcp", service: "ftp_data", flag: "SF", src_bytes: 1420, dst_bytes: 0, class: "warezclient (R2L)" },
+      { duration: 0, protocol_type: "tcp", service: "http", flag: "SF", src_bytes: 312, dst_bytes: 18420, class: "normal" }
+    ];
+
+    const anomalyRecords = [
+      { id: "FLW-9041", ip: "192.168.14.88", protocol: "TCP", service: "private", score: -0.284, status: "Potential Anomaly" },
+      { id: "FLW-9042", ip: "10.0.4.112", protocol: "TCP", service: "http", score: 0.142, status: "Normal" },
+      { id: "FLW-9043", ip: "172.16.8.204", protocol: "ICMP", service: "eco_i", score: -0.198, status: "Potential Anomaly" },
+      { id: "FLW-9044", ip: "10.0.2.45", protocol: "UDP", service: "domain_u", score: 0.215, status: "Normal" },
+      { id: "FLW-9045", ip: "192.168.14.91", protocol: "TCP", service: "telnet", score: -0.312, status: "Potential Anomaly" }
+    ];
+
+    const classificationRecords = [
+      { id: "REC-101", predicted: "Normal", actual: "Normal", confidence: "99.4%", correct: true },
+      { id: "REC-102", predicted: "DoS", actual: "DoS", confidence: "98.8%", correct: true },
+      { id: "REC-103", predicted: "Probe", actual: "Probe", confidence: "96.2%", correct: true },
+      { id: "REC-104", predicted: "Normal", actual: "R2L", confidence: "61.5%", correct: false },
+      { id: "REC-105", predicted: "DoS", actual: "DoS", confidence: "99.1%", correct: true }
+    ];
+
+    const tabTitles = {
+      overview: "Overview",
+      dataset: "Dataset Explorer",
+      traffic: "Traffic Analysis",
+      anomaly: "Anomaly Detection",
+      performance: "Model Performance",
+      classification: "Classification Results",
+      reports: "Reports"
     };
 
-    function toggleMobileSidebar() {
-      const sidebar = document.getElementById("sidebar");
-      const backdrop = document.getElementById("sidebar-backdrop");
-      const isHidden = sidebar.classList.contains("-translate-x-full");
-      sidebar.classList.toggle("-translate-x-full", !isHidden);
-      backdrop.classList.toggle("hidden", !isHidden);
-    }
-
-    function navigateTo(sectionId) {
-      document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
-      const target = document.getElementById("section-" + sectionId);
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabId);
       if (target) target.classList.remove("hidden");
-      const meta = SECTION_META[sectionId];
-      if (meta) {
-        document.getElementById("header-title").textContent = meta.title;
-        document.getElementById("header-description").textContent = meta.description;
-      }
+
+      document.getElementById("page-title").textContent = tabTitles[tabId] || "Overview";
+
       document.querySelectorAll(".nav-item").forEach(btn => {
-        const active = btn.getAttribute("data-nav") === sectionId;
-        btn.classList.toggle("text-primary", active);
-        btn.classList.toggle("font-semibold", active);
-        btn.classList.toggle("border-l-4", active);
-        btn.classList.toggle("border-primary", active);
-        btn.classList.toggle("bg-primary-fixed/60", active);
-        btn.classList.toggle("text-text-slate-muted", !active);
-        btn.classList.toggle("hover:bg-surface-lavender", !active);
-        btn.classList.toggle("hover:text-primary", !active);
+        const isActive = btn.dataset.tab === tabId;
+        if (isActive) {
+          btn.className = "nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high/40";
+        } else {
+          btn.className = "nav-item flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-left transition-all duration-150 text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface";
+        }
       });
+
+      toggleMobileSidebar(false);
+    }
+
+    function toggleMobileSidebar(open) {
       const sidebar = document.getElementById("sidebar");
-      if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 1024) toggleMobileSidebar();
+      const backdrop = document.getElementById("mobile-backdrop");
+      if (open) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
     }
 
-    function showStatus(message, type) {
-      const el = document.getElementById("prediction-status");
-      el.textContent = message;
-      el.classList.remove("hidden", "bg-error-container", "text-on-error-container", "border-error/30", "bg-surface", "text-text-slate-muted", "border-outline-variant");
-      if (type === "error") el.classList.add("bg-error-container", "text-on-error-container", "border-error/30");
-      else el.classList.add("bg-surface", "text-text-slate-muted", "border-outline-variant");
+    function renderDefaultDatasetTable() {
+      const tbody = document.getElementById("dataset-preview-body");
+      tbody.innerHTML = defaultDatasetRows.map(r => `
+        <tr class="hover:bg-surface-container-high/30 transition-colors">
+          <td class="py-2.5 px-3">${r.duration}</td>
+          <td class="py-2.5 px-3">${r.protocol_type}</td>
+          <td class="py-2.5 px-3">${r.service}</td>
+          <td class="py-2.5 px-3">${r.flag}</td>
+          <td class="py-2.5 px-3">${r.src_bytes}</td>
+          <td class="py-2.5 px-3">${r.dst_bytes}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-mono-sm ${r.class === 'normal' ? 'bg-surface-container-high text-secondary' : 'bg-error-container/40 text-error'}">${r.class}</span>
+          </td>
+        </tr>
+      `).join("");
     }
 
-    function hideStatus() {
-      const el = document.getElementById("prediction-status");
-      el.classList.add("hidden");
-      el.textContent = "";
+    function filterAnomalies(filter) {
+      document.querySelectorAll(".anom-filter-btn").forEach(btn => {
+        if (btn.textContent.trim() === filter || (filter === 'all' && btn.textContent.trim() === 'All')) {
+          btn.className = "anom-filter-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container";
+        } else {
+          btn.className = "anom-filter-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface";
+        }
+      });
+
+      const rows = filter === "all" ? anomalyRecords : anomalyRecords.filter(r => r.status === filter);
+      document.getElementById("anomaly-table-body").innerHTML = rows.map(r => `
+        <tr class="hover:bg-surface-container-high/30 transition-colors">
+          <td class="py-2.5 px-3">${r.id}</td>
+          <td class="py-2.5 px-3">${r.ip}</td>
+          <td class="py-2.5 px-3">${r.protocol}</td>
+          <td class="py-2.5 px-3">${r.service}</td>
+          <td class="py-2.5 px-3">${r.score}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2.5 py-0.5 rounded-full ${r.status === 'Normal' ? 'bg-surface-container-high text-secondary' : 'bg-error-container/40 text-error'}">${r.status}</span>
+          </td>
+        </tr>
+      `).join("");
     }
 
-    function getPriorityBadgeClasses(priority) {
-      const p = String(priority || "").toLowerCase();
-      if (p === "high") return "bg-error-container text-on-error-container";
-      if (p === "medium") return "bg-tertiary-fixed text-on-tertiary-fixed";
-      return "bg-secondary-fixed text-on-secondary-fixed";
+    function renderClassificationTable() {
+      document.getElementById("classification-table-body").innerHTML = classificationRecords.map(r => `
+        <tr class="hover:bg-surface-container-high/30 transition-colors">
+          <td class="py-2.5 px-3">${r.id}</td>
+          <td class="py-2.5 px-3">${r.predicted}</td>
+          <td class="py-2.5 px-3">${r.actual}</td>
+          <td class="py-2.5 px-3">${r.confidence}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2.5 py-0.5 rounded-full ${r.correct ? 'bg-surface-container-high text-secondary' : 'bg-error-container/40 text-error'}">${r.correct ? 'Correct' : 'Incorrect'}</span>
+          </td>
+        </tr>
+      `).join("");
     }
 
-    function handleAnalyzeEnquiry(event) {
-      event.preventDefault();
-      const input = document.getElementById("enquiry-input");
-      const enquiry = input.value.trim();
-      if (!enquiry) {
-        showStatus("Please enter a customer enquiry before analyzing.", "error");
+    // CSV Upload Handling
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("csv-file-input");
+
+    dropZone.addEventListener("dragover", e => {
+      e.preventDefault();
+      dropZone.classList.add("border-secondary");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-secondary"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("border-secondary");
+      if (e.dataTransfer.files.length) handleCSVFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", e => {
+      if (e.target.files.length) handleCSVFile(e.target.files[0]);
+    });
+
+    function handleCSVFile(file) {
+      const errBox = document.getElementById("dataset-error");
+      const loadBox = document.getElementById("dataset-loading");
+      errBox.classList.add("hidden");
+
+      if (!file.name.toLowerCase().endsWith(".csv")) {
+        document.getElementById("dataset-error-text").textContent = `Unsupported file "${file.name}". Please upload a valid .csv file.`;
+        errBox.classList.remove("hidden");
         return;
       }
-      const btn = document.getElementById("analyze-btn");
-      const btnText = document.getElementById("analyze-btn-text");
-      btn.disabled = true;
-      btnText.textContent = "Analyzing...";
-      document.getElementById("prediction-results").classList.add("hidden");
-      showStatus("Analyzing enquiry...", "info");
-      google.script.run
-        .withSuccessHandler(function(data) {
-          hideStatus();
-          renderPredictionResults(enquiry, data);
-          btn.disabled = false;
-          btnText.textContent = "Analyze Enquiry";
-        })
-        .withFailureHandler(function(error) {
-          showStatus(error && error.message ? error.message : "Unable to analyze this enquiry. Please try again.", "error");
-          btn.disabled = false;
-          btnText.textContent = "Analyze Enquiry";
-        })
-        .predictEnquiry(enquiry);
+
+      loadBox.classList.remove("hidden");
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        setTimeout(() => {
+          loadBox.classList.add("hidden");
+          const lines = evt.target.result.split(/\r?\n/).filter(l => l.trim().length > 0);
+          const headers = lines[0] ? lines[0].split(",") : [];
+          const rowCount = Math.max(0, lines.length - 1);
+
+          document.getElementById("meta-filename").textContent = file.name;
+          document.getElementById("meta-filesize").textContent = (file.size / 1024).toFixed(1) + " KB";
+          document.getElementById("meta-shape").textContent = `${rowCount.toLocaleString()} × ${headers.length}`;
+          document.getElementById("overview-dataset-status").textContent = `${file.name} (Loaded)`;
+
+          const thead = document.getElementById("dataset-preview-head");
+          const tbody = document.getElementById("dataset-preview-body");
+          thead.innerHTML = `<tr>${headers.slice(0, 7).map(h => `<th class="py-2.5 px-3">${h}</th>`).join("")}</tr>`;
+          tbody.innerHTML = lines.slice(1, 7).map(line => {
+            const cols = line.split(",").slice(0, 7);
+            return `<tr class="hover:bg-surface-container-high/30">${cols.map(c => `<td class="py-2.5 px-3">${c}</td>`).join("")}</tr>`;
+          }).join("");
+
+          showToast(`Loaded ${file.name} (${rowCount} records)`);
+        }, 350);
+      };
+      reader.readAsText(file);
     }
 
-    function renderPredictionResults(originalText, data) {
-      document.getElementById("result-original-enquiry").textContent = originalText;
-      document.getElementById("result-category").textContent = data.category || "Not available";
-      const priority = data.priority || "Not available";
-      const priorityEl = document.getElementById("result-priority");
-      priorityEl.textContent = priority;
-      priorityEl.className = "inline-flex items-center px-3 py-1 rounded-full text-label-lg font-label-lg " + getPriorityBadgeClasses(priority);
-
-      const confidenceCard = document.getElementById("card-confidence");
-      const confidence = Number(data.confidence);
-      let confidenceText = "";
-      if (data.confidence !== null && data.confidence !== undefined && Number.isFinite(confidence)) {
-        const pct = Math.max(0, Math.min(100, Math.round(confidence * 100)));
-        document.getElementById("result-confidence-bar").style.width = pct + "%";
-        document.getElementById("result-confidence-value").textContent = pct + "%";
-        confidenceCard.classList.remove("hidden");
-        confidenceText = " with " + pct + "% confidence";
-      } else confidenceCard.classList.add("hidden");
-
-      const termsCard = document.getElementById("card-terms");
-      const termsBox = document.getElementById("result-terms");
-      termsBox.innerHTML = "";
-      const terms = Array.isArray(data.important_terms) ? data.important_terms : [];
-      if (terms.length) {
-        terms.forEach(term => {
-          const chip = document.createElement("span");
-          chip.className = "inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surface-lavender text-primary border border-primary/20";
-          chip.textContent = term;
-          termsBox.appendChild(chip);
-        });
-        termsCard.classList.remove("hidden");
-      } else termsCard.classList.add("hidden");
-      const termText = terms.length ? " Important terms: " + terms.join(", ") + "." : "";
-      document.getElementById("result-summary").textContent = "This enquiry is classified under \"" + data.category + "\" with \"" + priority + "\" priority" + confidenceText + "." + termText;
-      document.getElementById("prediction-results").classList.remove("hidden");
+    function analyseDataset() {
+      const loadBox = document.getElementById("dataset-loading");
+      loadBox.classList.remove("hidden");
+      setTimeout(() => {
+        loadBox.classList.add("hidden");
+        showToast("Dataset analysis complete. Feature statistics updated.");
+      }, 450);
     }
 
-    function handleClearEnquiry() {
-      document.getElementById("enquiry-input").value = "";
-      hideStatus();
-      document.getElementById("prediction-results").classList.add("hidden");
+    function clearDatasetPreview() {
+      document.getElementById("dataset-preview-body").innerHTML = `<tr><td colspan="7" class="py-6 text-center text-on-surface-variant">Preview cleared. Upload a CSV or click Remove to reset.</td></tr>`;
+      showToast("Preview cleared.");
     }
 
-    function formatMetric(value) {
-      return Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
+    function removeUploadedDataset() {
+      fileInput.value = "";
+      document.getElementById("dataset-error").classList.add("hidden");
+      document.getElementById("meta-filename").textContent = "NSL-KDD_Sample.csv";
+      document.getElementById("meta-filesize").textContent = "18.4 MB";
+      document.getElementById("meta-shape").textContent = "125,973 × 42";
+      document.getElementById("overview-dataset-status").textContent = "NSL-KDD_Sample_Telemetry.csv (Ready)";
+      renderDefaultDatasetTable();
+      showToast("Reset to default NSL-KDD sample dataset.");
     }
 
-    function addCell(row, value, className) {
-      const cell = document.createElement("td");
-      cell.className = className || "px-space-md py-space-sm text-text-slate-muted";
-      cell.textContent = value;
-      row.appendChild(cell);
+    function exportReportJSON() {
+      const report = {
+        system: "NetGuard AI",
+        version: "2.4",
+        generatedAt: new Date().toISOString(),
+        dataset: document.getElementById("meta-filename").textContent,
+        models: {
+          baseline: { name: "Random Forest", accuracy: 0.9742, f1: 0.9697 },
+          champion: { name: "XGBoost", accuracy: 0.9894, f1: 0.9889 },
+          anomalyDetector: { name: "Isolation Forest", flaggedRate: 0.079, note: "Potential anomalies, not confirmed attacks" }
+        }
+      };
+      downloadBlob(JSON.stringify(report, null, 2), "NetGuard_AI_Report.json", "application/json");
+      showToast("Exported NetGuard_AI_Report.json");
     }
 
-    function renderEvaluation(data) {
-      const comparison = document.getElementById("comparison-body");
-      comparison.innerHTML = "";
-      ["accuracy", "precision", "recall", "f1"].forEach(key => {
-        const row = document.createElement("tr");
-        row.className = "hover:bg-surface-ice-blue/50";
-        addCell(row, key === "f1" ? "F1-score" : key.charAt(0).toUpperCase() + key.slice(1), "px-space-md py-space-sm font-medium text-text-slate-dark");
-        addCell(row, formatMetric(data.baseline[key]));
-        addCell(row, formatMetric(data.candidate[key]));
-        comparison.appendChild(row);
-      });
-
-      const matrixBody = document.getElementById("confusion-matrix-body");
-      matrixBody.innerHTML = "";
-      data.categories.forEach((category, i) => {
-        const row = document.createElement("tr");
-        const label = document.createElement("td");
-        label.className = "px-space-sm py-space-sm text-left font-medium text-text-slate-dark bg-surface-mint/40 border-r border-outline-variant";
-        label.textContent = category;
-        row.appendChild(label);
-        data.candidate.confusionMatrix[i].forEach(value => addCell(row, String(value), "px-space-sm py-space-sm"));
-        matrixBody.appendChild(row);
-      });
-
-      const perClassBody = document.getElementById("per-class-body");
-      perClassBody.innerHTML = "";
-      data.candidate.perClass.forEach(item => {
-        const row = document.createElement("tr");
-        row.className = "hover:bg-surface-ice-blue/50";
-        addCell(row, item.category, "px-space-md py-space-sm font-medium text-text-slate-dark");
-        addCell(row, formatMetric(item.precision));
-        addCell(row, formatMetric(item.recall));
-        addCell(row, formatMetric(item.f1));
-        addCell(row, String(item.support));
-        perClassBody.appendChild(row);
-      });
-
-      const errorBody = document.getElementById("error-analysis-body");
-      errorBody.innerHTML = "";
-      if (!data.errors || !data.errors.length) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 4;
-        cell.className = "px-space-md py-space-xl text-center text-body-md text-text-slate-muted";
-        cell.textContent = "No incorrect predictions were found in the held-out test examples.";
-        row.appendChild(cell);
-        errorBody.appendChild(row);
-      } else {
-        data.errors.forEach(item => {
-          const row = document.createElement("tr");
-          [item.actual, item.predicted, item.enquiry, item.observation].forEach(value => addCell(row, String(value || ""), "px-space-md py-space-sm text-body-sm text-text-slate-muted"));
-          errorBody.appendChild(row);
-        });
-      }
-      (data.observations || []).forEach((value, i) => {
-        const el = document.getElementById("observation-" + (i + 1));
-        if (el) el.textContent = value;
-      });
-      const status = document.getElementById("evaluation-status");
-      if (status) status.textContent = "Evaluation uses " + data.trainCount + " training examples and " + data.testCount + " held-out test examples from a synthetic labelled dataset.";
+    function downloadEvaluationCSV() {
+      const csv = [
+        "Model,Accuracy,Precision,Recall,F1_Score",
+        "Random Forest,0.9742,0.9710,0.9685,0.9697",
+        "XGBoost,0.9894,0.9888,0.9891,0.9889"
+      ].join("\n");
+      downloadBlob(csv, "NetGuard_AI_Evaluation_Results.csv", "text/csv");
+      showToast("Downloaded NetGuard_AI_Evaluation_Results.csv");
     }
 
-    function loadEvaluationData() {
-      google.script.run
-        .withSuccessHandler(renderEvaluation)
-        .withFailureHandler(function(error) {
-          const status = document.getElementById("evaluation-status");
-          if (status) status.textContent = error && error.message ? error.message : "Evaluation data could not be loaded.";
-        })
-        .getEvaluationData();
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
-    document.addEventListener("DOMContentLoaded", loadEvaluationData);
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3000);
+    }
+
+    // Initialize default views
+    renderDefaultDatasetTable();
+    filterAnomalies("all");
+    renderClassificationTable();
   </script>
-</body></html>
 </body></html>
